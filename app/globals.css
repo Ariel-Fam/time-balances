@@ -1,5 +1,6 @@
 @import "tailwindcss";
 
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -14,13 +15,30 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
+    --background: #1077d1;
     --foreground: #ededed;
+    --black: #000000 ;
   }
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
+  color: var(--black);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.font{
+  font-family: Poppins;
+}
+
+.hidden{
+  opacity: 0;
+
+}
+
+.show{
+  opacity: 1;
+
+}
+
+

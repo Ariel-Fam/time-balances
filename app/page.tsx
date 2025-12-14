@@ -1,103 +1,350 @@
+"use client"
 import Image from "next/image";
+import Header from "@/components/Header";
+import Button from "@/components/Button"
+import TextCard from "@/components/TextCard";
+import {useRef, useState} from "react";
+
+
+
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm/6 text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-[family-name:var(--font-geist-mono)] font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+  const [activeButton, setActiveButton] = useState(false)
+
+  const buttonTimeFrames = {
+    week: "1 Week",
+    month: "1 Month",
+    year: "1 Year",
+    decade: "10 Years"
+  
+  }
+
+  const weekValues = {
+
+    timeText: {
+      days: "days",
+      hours: "hours",
+      minutes: "minutes",
+      seconds: "seconds"
+    },
+
+    data: {
+      days: 7,
+      hours: 168,
+      minutes: 10080,
+      seconds: 604800
+
+    },
+
+    funFact:{
+      days: "Almost a fortnight!",
+      hours: "Enough time for a good road trip.",
+      minutes: "Plenty of minutes for mindful moments.",
+      seconds: "Seems like a lot when you're waiting!",
+    },
+
+      
+    }
+
+    const monthValues = {
+
+    timeText: {
+      days: "days",
+      hours: "hours",
+      minutes: "minutes",
+      seconds: "seconds"
+    },
+
+    data: {
+      days: 30.4,
+      hours: 731,
+      minutes: 43830,
+      seconds: 2629800
+
+    },
+
+    funFact:{
+      days: "Roughly 1/12th of a year.",
+      hours: "That's over 700 hours!",
+      minutes: "Imagine all the songs you could listen to!",
+      seconds: "Millions of moments passing by.",
+    },
+
+      
+    }
+
+    const yearValues = {
+
+    timeText: {
+      days: "days",
+      hours: "hours",
+      minutes: "minutes",
+      seconds: "seconds"
+    },
+
+    data: {
+      days: 365,
+      hours: 8760,
+      minutes: 525600,
+      seconds: 31536000
+
+    },
+
+    funFact:{
+      days: "One trip around the sun!",
+      hours: "Almost 9,000 hours of experiences.",
+      minutes: "Over half a million minutes.",
+      seconds: "Over 30 million seconds!",
+    },
+
+      
+    }
+
+    const decadeValues = {
+
+    timeText: {
+      days: "days",
+      hours: "hours",
+      minutes: "minutes",
+      seconds: "seconds"
+    },
+
+    data: {
+      days: 3650,
+      hours: 87600,
+      minutes: 5256000,
+      seconds: 315360000
+
+    },
+
+    funFact:{
+      days: "A full decade!",
+      hours: "Wow, that's nearly 90,000 hours.",
+      minutes: "Over 5 million minutes!",
+      seconds: "Over 300 million seconds ticking away.",
+    },
+
+      
+    }
+
+  
+
+  const weekRef = useRef<HTMLDivElement>(null);
+
+  const monthRef = useRef<HTMLDivElement>(null);
+
+  const yearRef = useRef<HTMLDivElement>(null);
+
+  const decadeRef = useRef<HTMLDivElement>(null);
+
+  const showWeek = () => {
+    if (!weekRef.current) return;
+
+    if (weekRef.current.classList.contains("hidden")){
+      weekRef.current.classList.remove("hidden")
+      weekRef.current.classList.add("show");
+
+    }
+
+    
+
+    if(monthRef.current?.classList.contains("show")){
+      monthRef.current.classList.remove("show")
+      monthRef.current.classList.add("hidden")
+    }
+
+
+    if(yearRef.current?.classList.contains("show")){
+      yearRef.current.classList.remove("show")
+      yearRef.current.classList.add("hidden")
+    }
+    
+    if(decadeRef.current?.classList.contains("show")){
+      decadeRef.current.classList.remove("show")
+      decadeRef.current.classList.add("hidden")
+    }
+
+  };
+
+  const showMonth = () => {
+
+    if (!monthRef.current) return;
+
+    if (monthRef.current.classList.contains("hidden")){
+      monthRef.current.classList.remove("hidden");
+      monthRef.current.classList.add("show");
+    }
+
+    if(weekRef.current?.classList.contains("show")){
+      weekRef.current.classList.remove("show")
+      weekRef.current.classList.add("hidden")
+    }
+
+    if(yearRef.current?.classList.contains("show")){
+      yearRef.current.classList.remove("show")
+      yearRef.current.classList.add("hidden")
+    }
+
+    if(decadeRef.current?.classList.contains("show")){
+      decadeRef.current.classList.remove("show")
+      decadeRef.current.classList.add("hidden")
+    }
+  }
+
+  const showYear = () => {
+
+    if (!yearRef.current) return;
+
+    if (yearRef.current.classList.contains("hidden")){
+      yearRef.current.classList.remove("hidden");
+      yearRef.current.classList.add("show");
+    }
+
+    if(weekRef.current?.classList.contains("show")){
+      weekRef.current.classList.remove("show")
+      weekRef.current.classList.add("hidden")
+    }
+
+    if(monthRef.current?.classList.contains("show")){
+      monthRef.current.classList.remove("show")
+      monthRef.current.classList.add("hidden")
+    }
+
+    if(decadeRef.current?.classList.contains("show")){
+      decadeRef.current.classList.remove("show")
+      decadeRef.current.classList.add("hidden")
+    }
+  }
+  
+
+  const showDecade = () => {
+
+    if (!decadeRef.current) return;
+
+    if (decadeRef.current.classList.contains("hidden")){
+      decadeRef.current.classList.remove("hidden");
+      decadeRef.current.classList.add("show");
+    }
+
+    if(weekRef.current?.classList.contains("show")){
+      weekRef.current.classList.remove("show")
+      weekRef.current.classList.add("hidden")
+    }
+
+    if(monthRef.current?.classList.contains("show")){
+      monthRef.current.classList.remove("show")
+      monthRef.current.classList.add("hidden")
+    }
+
+    if(yearRef.current?.classList.contains("show")){
+      yearRef.current.classList.remove("show")
+      yearRef.current.classList.add("hidden")
+    }
+  }
+
+  //Keys
+
+  type Key = keyof typeof weekValues.timeText; 
+  const keys = Object.keys(weekValues.timeText) as Key[];
+  
+
+  return (
+    <div>
+
+      <Header />
+      
+      <div className="flex flex-row items-center justify-center">
+        <Button onClick={showWeek} timeFrame={buttonTimeFrames.week} />
+        <Button onClick={showMonth} timeFrame={buttonTimeFrames.month} />
+        <Button onClick={showYear} timeFrame={buttonTimeFrames.year} />
+        <Button onClick={showDecade} timeFrame={buttonTimeFrames.decade} />
+
+
+
+      
+      </div>
+
+
+      <div className="hidden flex flex-row justify-center" ref={weekRef} >
+
+        
+      {keys.map((k) =>(
+
+        <TextCard key={k}
+        timeFrame={weekValues.timeText[k]}
+        numberFrame={weekValues.data[k]}
+        funFact={weekValues.funFact[k]}
+        
+        />
+      ))}
+        
+
+
+      </div>
+
+
+      <div className="hidden flex flex-row justify-center" ref={monthRef} >
+
+        
+      {keys.map((k) =>(
+
+        <TextCard key={k}
+        timeFrame={monthValues.timeText[k]}
+        numberFrame={monthValues.data[k]}
+        funFact={monthValues.funFact[k]}
+        
+        />
+      ))}
+        
+
+
+      </div>
+
+      <div className="hidden flex flex-row justify-center" ref={yearRef} >
+
+        
+      {keys.map((k) =>(
+
+        <TextCard key={k}
+        timeFrame={yearValues.timeText[k]}
+        numberFrame={yearValues.data[k]}
+        funFact={yearValues.funFact[k]}
+        
+        />
+      ))}
+        
+
+
+      </div>
+
+
+
+      <div className="hidden flex flex-row justify-center" ref={decadeRef} >
+
+        
+      {keys.map((k) =>(
+
+        <TextCard key={k}
+        timeFrame={decadeValues.timeText[k]}
+        numberFrame={decadeValues.data[k]}
+        funFact={decadeValues.funFact[k]}
+        
+        />
+      ))}
+        
+
+
+      </div>
+
+
+
+      
+      
+      
+    
+
     </div>
   );
 }
